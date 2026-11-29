@@ -31,9 +31,18 @@ export interface ArticleSummary {
   source: string;
 }
 
+/** A credited person, with a link to their Contributors sub-category page, if they have one. */
+export interface Credit {
+  name: string;
+  link: string[] | null;
+}
+
 export interface Article extends ArticleSummary {
   modified: string | null;
-  author: string | null;
+  /** Article authors, in credit order; empty when the article has none. */
+  author: Credit[];
+  /** People who contributed research but aren't credited as an author; empty when the article has none. */
+  contributors: Credit[];
   /** Sanitised HTML and widget segments, prepared by tools/build-content.mjs. */
   segments: ArticleSegment[];
   /** True when the article's author opted in to running scripts (reviewed by a maintainer). */
@@ -41,8 +50,6 @@ export interface Article extends ArticleSummary {
   original_link: string | null;
   /** Slugs of articles the author linked to, shown below the article. */
   linked?: string[];
-  /** routerLink commands to this author's Contributors sub-category page, if they have one. */
-  author_link?: string[] | null;
 }
 
 /** The home > category > sub-category tree, built by tools/build-content.mjs. */

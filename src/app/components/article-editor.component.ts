@@ -56,8 +56,11 @@ import {
           <label>Date <small>(ISO 8601, e.g. 2026-11-04)</small>
             <input type="text" [value]="draft.date" (input)="set('date', $any($event.target).value)" />
           </label>
-          <label>Author
+          <label>Author <small>(comma-separated for more than one)</small>
             <input type="text" [value]="draft.author" (input)="set('author', $any($event.target).value)" />
+          </label>
+          <label>Contributors <small>(comma-separated; credited without being listed as an author)</small>
+            <input type="text" [value]="draft.contributors" (input)="set('contributors', $any($event.target).value)" />
           </label>
           <label>Excerpt <small>({{ draft.excerpt.length }}/600, plain text; a blank one is pre-filled from the start of the article)</small>
             <textarea rows="3" [value]="draft.excerpt" (input)="set('excerpt', $any($event.target).value)"></textarea>
@@ -280,7 +283,7 @@ export class ArticleEditorComponent implements OnInit {
     this.recompute();
   }
 
-  set(field: 'title' | 'section' | 'date' | 'author' | 'excerpt', value: string): void {
+  set(field: 'title' | 'section' | 'date' | 'author' | 'contributors' | 'excerpt', value: string): void {
     this.draft[field] = value;
     this.recompute();
   }
