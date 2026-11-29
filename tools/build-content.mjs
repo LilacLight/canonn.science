@@ -12,7 +12,7 @@
 import { copyFileSync, linkSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT, sanitizeBody, rewriteMediaUrl } from './lib/policy.mjs';
-import { loadArticles, loadTaxonomy, resolveMedia, isExternalBannerOk, walk, SHARED, ARTICLES } from './lib/content.mjs';
+import { loadArticles, loadTaxonomy, resolveMedia, isExternalBannerOk, walk, SHARED, ARTICLES, toNames } from './lib/content.mjs';
 import { splitLegacyWidgets, moveHeadingAnchors } from './lib/legacy.mjs';
 import { loadGitDates } from './lib/gitdates.mjs';
 
@@ -68,7 +68,8 @@ for (const a of articles) {
     modified: meta.modified ?? null,
     // Newest of the declared `modified` date and the last real git change, never before `date`.
     updated: later(later(meta.date ?? null, meta.modified ?? null), gitDates.latest.get(slug) ?? null),
-    author: meta.author ?? null,
+    authorNames: toNames(meta.author),
+    contributorNames: toNames(meta.contributors),
     excerpt: meta.excerpt || (text.length > 200 ? text.slice(0, 197).trimEnd() + '…' : text),
     banner_image: bannerFile ? rewriteMediaUrl(meta.banner, slug) : meta.banner && isExternalBannerOk(meta.banner) ? meta.banner : null,
     source: meta.source ?? 'community',
@@ -119,37 +120,41 @@ for (const c of taxonomy.categories) {
   if (cat.count) categories.push(cat);
 }
 
-// Synthetic "Contributors" category: one sub-category per author, grouping articles by
-// `article.author` (not a real taxonomy category - see issue #177). Not recorded anywhere
-// in article.json; built purely from the per-article records already loaded above.
-// Flagged `contributors: true` so the frontend can show it as a home-page topic tile
-// without also turning it into a tag pill / breadcrumb entry on every article page -
-// the author's name is linked directly from the byline instead (see `authorLink` below).
-const authorLink = new Map(); // author name -> routerLink commands for their sub-category page
+// Synthetic "Contributors" category: one sub-category per person, grouping articles by
+// `article.author`/`article.contributors` (not a real taxonomy category - see issue #177).
+// Not recorded anywhere in article.json; built purely from the per-article records already
+// loaded above. An article may credit several people (authors and/or contributors), and the
+// same person can appear on many articles; everyone gets one shared sub-category page listing
+// every article that credits them either way. Flagged `contributors: true` so the frontend can
+// show it as a home-page topic tile without also turning it into a tag pill / breadcrumb entry
+// on every article page - each person's name is linked directly from the byline instead
+// (see `personLink` below).
+const personLink = new Map(); // person name -> routerLink commands for their sub-category page
 {
-  const byAuthor = new Map();
+  const byPerson = new Map();
   for (const rec of built.values()) {
-    if (!rec.author) continue;
-    (byAuthor.get(rec.author) ?? byAuthor.set(rec.author, []).get(rec.author)).push(rec.slug);
+    for (const name of [...rec.authorNames, ...rec.contributorNames]) {
+      (byPerson.get(name) ?? byPerson.set(name, new Set()).get(name)).add(rec.slug);
+    }
   }
-  const authorNames = [...byAuthor.keys()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+  const personNames = [...byPerson.keys()].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
   const subSlugs = new Set();
   const cat = {
     name: 'Contributors',
     slug: slugify('Contributors', catSlugs),
     description: 'Articles grouped by the Commander or author who wrote them.',
     contributors: true,
-    subs: authorNames.map((author) => ({
-      name: author,
-      slug: slugify(author, subSlugs),
-      articles: [...byAuthor.get(author)].sort((x, y) => dateKey(y).localeCompare(dateKey(x))),
+    subs: personNames.map((person) => ({
+      name: person,
+      slug: slugify(person, subSlugs),
+      articles: [...byPerson.get(person)].sort((x, y) => dateKey(y).localeCompare(dateKey(x))),
     })),
     articles: [],
   };
   cat.count = cat.subs.reduce((n, s) => n + s.articles.length, 0);
   if (cat.count) {
     categories.push(cat);
-    for (const sub of cat.subs) authorLink.set(sub.name, ['/topics', cat.slug, sub.slug]);
+    for (const sub of cat.subs) personLink.set(sub.name, ['/topics', cat.slug, sub.slug]);
   }
 }
 
@@ -272,8 +277,14 @@ write('content/editor.json', {
   articles: Object.fromEntries(articles.map((a) => [a.slug, { meta: a.meta, inbound: [...inbound.get(a.slug)].sort(), linkedBy: [...linkedBy.get(a.slug)].sort() }])),
 });
 for (const r of built.values()) {
-  const { placements, text, ...publish } = r;
-  write(`content/articles/${r.slug}.json`, { ...publish, categories: topCats.get(r.slug) ?? [], author_link: (r.author && authorLink.get(r.author)) ?? null });
+  const { placements, text, authorNames, contributorNames, ...publish } = r;
+  const withLink = (name) => ({ name, link: personLink.get(name) ?? null });
+  write(`content/articles/${r.slug}.json`, {
+    ...publish,
+    categories: topCats.get(r.slug) ?? [],
+    author: authorNames.map(withLink),
+    contributors: contributorNames.map(withLink),
+  });
 }
 
 const unsorted = [...built.values()].filter((r) => !topCats.has(r.slug)).length;

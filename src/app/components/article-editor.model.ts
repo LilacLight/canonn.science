@@ -15,7 +15,8 @@ export interface ArticleMeta {
   slug: string;
   section: string;
   date?: string;
-  author?: string;
+  author?: string | string[];
+  contributors?: string[];
   excerpt?: string;
   banner?: string;
   categories: MetaPlacement[];
@@ -45,11 +46,18 @@ export interface Draft {
   title: string;
   section: string;
   date: string;
+  /** Comma-separated names; one name is kept as a plain string in article.json, more than one becomes an array. */
   author: string;
+  /** Comma-separated names, kept as an array in article.json even for a single name. */
+  contributors: string;
   excerpt: string;
   categories: MetaPlacement[];
   linked: string[];
 }
+
+/** Comma-separated names (for the editor's text input) <-> the string/array/undefined form stored in article.json. */
+const namesToText = (value: string | string[] | undefined): string => (Array.isArray(value) ? value : value ? [value] : []).join(', ');
+const textToNames = (text: string): string[] => text.split(',').map((n) => n.trim()).filter(Boolean);
 
 export type Severity = 'danger' | 'caution' | 'info';
 export interface Warning {
@@ -65,18 +73,32 @@ export function draftFrom(meta: ArticleMeta): Draft {
     title: meta.title ?? '',
     section: meta.section ?? '',
     date: meta.date ?? '',
-    author: meta.author ?? '',
+    author: namesToText(meta.author),
+    contributors: namesToText(meta.contributors),
     excerpt: meta.excerpt ?? '',
     categories: (meta.categories ?? []).map((c) => ({ category: c.category, subs: [...c.subs], ...(c.pinned ? { pinned: true } : {}) })),
     linked: [...(meta.linked ?? [])],
   };
 }
 
-/** Plain-text field rules shared by author and excerpt. */
+/** Plain-text field rules shared by author, contributors and excerpt. */
 function plainTextError(label: string, value: string, max: number): string | null {
   if (value.length > max) return `${label} must be at most ${max} characters.`;
   if (/[<>]/.test(value)) return `${label} must be plain text (no < or >).`;
   return null;
+}
+
+/** Validates a comma-separated list of names (author or contributors), one error per bad name. */
+function namesError(label: string, text: string, max: number): string[] {
+  const errors: string[] = [];
+  const names = textToNames(text);
+  if (names.length > max) errors.push(`${label} must have at most ${max} names.`);
+  if (new Set(names).size !== names.length) errors.push(`${label} contains a duplicate name.`);
+  for (const name of names) {
+    const e = plainTextError(label, name, 200);
+    if (e) errors.push(e);
+  }
+  return errors;
 }
 
 export function validate(slug: string, d: Draft, taxonomy: Taxonomy): string[] {
@@ -86,7 +108,10 @@ export function validate(slug: string, d: Draft, taxonomy: Taxonomy): string[] {
   if (!SLUG.test(d.section)) errors.push('Section must be lowercase letters, digits and hyphens.');
   if (!d.date) errors.push('Date is required.');
   else if (!ISO.test(d.date) || Number.isNaN(Date.parse(d.date))) errors.push('Date must be ISO 8601, e.g. 2026-11-04.');
-  for (const e of [plainTextError('Author', d.author, 200), plainTextError('Excerpt', d.excerpt, 600)]) if (e) errors.push(e);
+  errors.push(...namesError('Author', d.author, 8));
+  errors.push(...namesError('Contributors', d.contributors, 60));
+  const excerptError = plainTextError('Excerpt', d.excerpt, 600);
+  if (excerptError) errors.push(excerptError);
   if (d.categories.length === 0) errors.push('At least one category is required.');
   for (const c of d.categories) {
     const known = taxonomy.categories.find((t) => t.name === c.category);
@@ -110,7 +135,10 @@ export function buildMeta(original: ArticleMeta, d: Draft): ArticleMeta {
   out.title = d.title.trim();
   out.section = d.section.trim();
   set('date', d.date.trim(), d.date.trim() !== '');
-  set('author', d.author.trim(), d.author.trim() !== '');
+  const authorNames = textToNames(d.author);
+  set('author', authorNames.length > 1 ? authorNames : authorNames[0], authorNames.length > 0);
+  const contributorNames = textToNames(d.contributors);
+  set('contributors', contributorNames, contributorNames.length > 0);
   set('excerpt', d.excerpt.trim(), d.excerpt.trim() !== '');
   out.categories = d.categories.map((c) => ({ category: c.category, subs: [...c.subs], ...(c.pinned ? { pinned: true } : {}) }));
   set('linked', [...d.linked], d.linked.length > 0);
@@ -194,12 +222,18 @@ export function impact(
 /** One line per change, for the issue body. */
 export function describeChanges(original: ArticleMeta, next: ArticleMeta): string[] {
   const lines: string[] = [];
-  const text = (key: 'title' | 'section' | 'date' | 'author' | 'excerpt') => {
+  const text = (key: 'title' | 'section' | 'date' | 'excerpt') => {
     const a = (original[key] as string | undefined) ?? '';
     const b = (next[key] as string | undefined) ?? '';
     if (a !== b) lines.push(`- **${key}**: ${a ? `\`${a.length > 80 ? a.slice(0, 77) + '...' : a}\`` : '_none_'} -> ${b ? `\`${b.length > 80 ? b.slice(0, 77) + '...' : b}\`` : '_removed_'}`);
   };
-  (['title', 'section', 'date', 'author', 'excerpt'] as const).forEach(text);
+  (['title', 'section', 'date', 'excerpt'] as const).forEach(text);
+  const names = (key: 'author' | 'contributors') => {
+    const a = namesToText(original[key] as string | string[] | undefined);
+    const b = namesToText(next[key] as string | string[] | undefined);
+    if (a !== b) lines.push(`- **${key}**: ${a ? `\`${a}\`` : '_none_'} -> ${b ? `\`${b}\`` : '_removed_'}`);
+  };
+  (['author', 'contributors'] as const).forEach(names);
 
   const render = (c: MetaPlacement) => `${c.category}${c.subs.length ? ' > ' + c.subs.join(', ') : ''}${c.pinned ? ' (pinned)' : ''}`;
   const a = (original.categories ?? []).map(render);

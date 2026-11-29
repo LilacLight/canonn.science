@@ -77,9 +77,19 @@ interface Placement {
         </ng-container>
 
         <h1>{{ article.title }}</h1>
-        <p class="author" *ngIf="article.author">By
-          <a *ngIf="article.author_link; else plainAuthor" [routerLink]="article.author_link">{{ article.author }}</a>
-          <ng-template #plainAuthor>{{ article.author }}</ng-template>
+        <p class="author" *ngIf="article.author.length">By
+          <ng-container *ngFor="let credit of article.author; let last = last">
+            <a *ngIf="credit.link; else plainCredit" [routerLink]="credit.link">{{ credit.name }}</a>
+            <ng-template #plainCredit>{{ credit.name }}</ng-template>
+            <ng-container *ngIf="!last">&nbsp;and </ng-container>
+          </ng-container>
+        </p>
+        <p class="contributors" *ngIf="article.contributors.length">With contributions from
+          <ng-container *ngFor="let credit of article.contributors; let last = last; let first = first">
+            <ng-container *ngIf="!first">, </ng-container>
+            <a *ngIf="credit.link; else plainContributor" [routerLink]="credit.link">{{ credit.name }}</a>
+            <ng-template #plainContributor>{{ credit.name }}</ng-template>
+          </ng-container>
         </p>
         <p class="meta" *ngIf="article.date">{{ article.date | date: 'longDate' }}</p>
         <p class="share" *ngIf="!reviewMode"><app-share-bluesky [text]="article.title"></app-share-bluesky></p>
@@ -278,7 +288,8 @@ interface Placement {
       font-size: 1.9rem;
     }
 
-    .author {
+    .author,
+    .contributors {
       color: var(--text-muted);
       font-size: 0.9rem;
       margin: 0.25rem 0 0;

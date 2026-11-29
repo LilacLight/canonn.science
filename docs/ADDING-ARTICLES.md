@@ -36,14 +36,16 @@ content/articles/my-discovery/
 | `categories` | At least one. Names must exist in `content/taxonomy.json`; `subs` may be empty. An article may be in several categories. |
 | `categories[].pinned` | Optional `true`. Pins the article to the top of that category and its sub-categories instead of time order. Pinned articles are still newest first among themselves. |
 | `linked` | Optional array of article slugs (max 24), e.g. `["other-article"]`. Shown as cards under the article, in the order given. Slugs that don't match an article are silently ignored. |
-| `author` | Optional. Plain text, max 200 characters. Shown under the title. |
+| `author` | Optional. A plain-text name (max 200 characters each, no `<` or `>`), or an array of up to 8 names for an article with several authors, e.g. `["Delmonte", "Outspan"]`. Shown under the title; each name links to that person's Contributors page. |
+| `contributors` | Optional array of up to 60 plain-text names, e.g. `["ByteSturm", "Shoja Kamalu"]`. For people who helped with research but aren't credited as an author. Shown under the byline, each linked to their Contributors page. |
 | `modified`, `original_link`, `source` | Optional. |
 
 ## Editing an article's metadata from the site
 
 Add `?edit=1` to any article address (for example `https://science.canonn.tech/codex/some-article?edit=1`) to reveal
-an **Edit article.json** button. It opens a form to change the title, section, date, author and excerpt, add or remove
-categories and sub-categories, pin the article, and link related articles using a search.
+an **Edit article.json** button. It opens a form to change the title, section, date, author(s), contributors and
+excerpt, add or remove categories and sub-categories, pin the article, and link related articles using a search.
+Enter several authors or contributors as a comma-separated list; a single author is still saved as a plain string.
 
 - The parameter stays on every link you follow until you remove it from the address.
 - Changes that could break links from other pages or sites (a new section, or removing the last article from a
