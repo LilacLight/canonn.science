@@ -1,0 +1,16 @@
+{
+  "title": "Thargoid Sensors Found in Every Region",
+  "slug": "thargoid-sensors-found-in-every-region",
+  "section": "codex",
+  "date": "2022-05-05",
+  "author": "Canonn Research",
+  "excerpt": "On 5 May 3308 Canonn announces that Thargoid Sensors have been recorded in every region of the galaxy.",
+  "banner": "media/banner.jpg",
+  "categories": [
+    {
+      "category": "Xenology",
+      "subs": ["Thargoids"]
+    }
+  ],
+  "linked": ["the-unknown-artefact", "project-mercury-strategy"]
+}

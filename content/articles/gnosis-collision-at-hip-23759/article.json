@@ -1,0 +1,16 @@
+{
+  "title": "Gnosis Collision at HIP 23759",
+  "slug": "gnosis-collision-at-hip-23759",
+  "section": "codex",
+  "date": "2019-11-21",
+  "author": "Canonn Research",
+  "excerpt": "On 21 November 3305 the Gnosis collides with a civilian installation at HIP 23759 1 and remains entangled with it until its next jump.",
+  "banner": "media/banner.jpg",
+  "categories": [
+    {
+      "category": "Civilisation",
+      "subs": ["Gnosis"]
+    }
+  ],
+  "linked": ["the-gnosis", "we-still-have-gin", "ocd-gnosis-b"]
+}
