@@ -5,28 +5,33 @@
 <p>With that apology out of the way I would like to give you a breakdown on how you could have arrived at the solution and the tools you could have used to help you along the way. I will not be revealing the answer but this debriefing will allow you to arrive at the solution very quickly.</p>
 <strong>PLEASE READ NO FURTHER IF YOU WISH TO SOLVE THE PUZZLE ON YOUR OWN</strong>
 <p>There are a number of clues in the news post that are there to help you solve the puzzle. There are additional clues in the Hutton Orbital Radio Show linked below that will help with filling in some gaps in your knowledge. The main clues are as follows:</p>
-<!--[if lt IE 9]><script>document.createElement('audio');</script><![endif]-->
-<audio controls="controls" preload="none" style="width: 100%;"><source src="https://storage.googleapis.com/canonn-downloads/media/edleaving.mp3" type="audio/mpeg"/><a href="https://storage.googleapis.com/canonn-downloads/media/edleaving.mp3">https://storage.googleapis.com/canonn-downloads/media/edleaving.mp3</a></audio>
+<figure>
+  <audio controls="controls" preload="none" style="width: 100%;" src="https://storage.googleapis.com/canonn-downloads/media/edleaving.mp3"></audio>
+</figure>
 <p>The Clues</p>
 <ul>
-<li>The message was for Ed Lewis</li>
-<li>There was a hidden image of a system in the first part of the message</li>
-<li>The second part of the message is a trinary sequence</li>
-<li>The system in the image is the key to unlocking the second part of the message</li>
+  <li>The message was for Ed Lewis</li>
+  <li>There was a hidden image of a system in the first part of the message</li>
+  <li>The second part of the message is a trinary sequence</li>
+  <li>The system in the image is the key to unlocking the second part of the message</li>
 </ul>
 <p>The most important part of this task was to convert the trinary sequence into an ascii string.</p>
 <p>The alien signal had three tones low medium and high and were grouped into three. A trinity of trinary tits. These are represented with the numerals 1 2 and 3 You could decode these by ear, but the easiest way is to use a spectrum analyser. You can find some details on how to do this here: <strong><a href="https://manual.audacityteam.org/man/spectrogram_view.html" rel="noopener noreferrer" target="_blank"><em>Spectrogram View - Audacity Help</em> Manual</a></strong></p>
 <p>If you don't understand number bases you might find this guide useful: <em><a href="http://www.steves-internet-guide.com/binary-numbers-explained/" rel="noopener noreferrer" target="_blank"><strong>Binary Numbers Explained - Beginners Guide</strong></a></em></p>
 <p>In this instance we made it easy for you by encoding high as 2 medium as 1 and low as 0. However genuine Thargoid messages are binary and counter-intuitively encode high as 0 and low as 1, so a thorough commander would have explored all possibilities.</p>
 <p>Once you have transcribed your trinary numbers you can then use this lookup table to work out the ascii numerals.</p>
-<p><img alt="" width="900" src="media/Table.webp"/></p>
+<figure>
+  <img alt="" width="900" src="media/Table.webp" />
+</figure>
 <p>The resulting string is gibberish:</p>
-<pre> vimphkrqeygnibhofsscdfmubiovwnxcut</pre>
+<code>vimphkrqeygnibhofsscdfmubiovwnxcut</code>
 <p>However one of our clues is that the system is the key to unlocking the message so that suggests that the message is a Vigenère cipher. The Vigenère cipher was once known as the unbreakable cyper and it took three centuries to break it. You can find out more here: <em><a href="https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher" rel="noopener noreferrer" target="_blank"><strong>Vigenère cipher - Wikipedia</strong></a></em></p>
 <p>What you may find surprising is that a number of you came very close to solving the puzzle by simply guessing the content of the message.</p>
 <p>The cypher is decoded using the keyword, however if you guess the message you can put the message into a decoder and it will decode the message to show the key. If the words you guess are not at the beginning of the message you can simply pad the front of your guess until you see something that could look like the keyword.</p>
-<p><img alt=""height="666" width="766" src="media/CanonnDecryptor.webp"/></p>
-<p><em><strong><a href="https://kayahr.github.io/canonn-decryptor/#/?data=N4IgdghgtgpiBcIQBoQEswAcCuAXAzggNqgY64JIC%2BAulUA%3D" rel="noopener noreferrer" target="_blank">Canonn Decryptor Tool</a></strong></em></p>
+<figure>
+  <img alt="" height="666" width="766" src="media/CanonnDecryptor.webp" />
+  <figcaption><a href="https://kayahr.github.io/canonn-decryptor/#/?data=N4IgdghgtgpiBcIQBoQEswAcCuAXAzggNqgY64JIC%2BAulUA%3D" rel="noopener noreferrer" target="_blank">Canonn Decryptor Tool</a></figcaption>
+</figure>
 <p>So let's assume that you have got this far and not been able to guess the message or any parts of its content. You have no other choice than to find out the secret key so you will need to view the hidden message in the file.</p>
 <p>Once again you can use the spectrum analysis tool to view the image in the message. A number of commanders did a truly excellent job of this. In fact they did a far better job than I was able to do myself.</p>
 <p>The image you uncover will give you some clues about the system you are looking for. You should record as many facts about the system as you can so that you can compare it with potential candidates.</p>

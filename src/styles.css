@@ -113,6 +113,11 @@ tr:nth-child(even) {
   background-color: #141a22;
 }
 
+th {
+  background-color: #202020;
+  color: orange;
+}
+
 .prose figure {
   margin: 1rem 0;
 }
