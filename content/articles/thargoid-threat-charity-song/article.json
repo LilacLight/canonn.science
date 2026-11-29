@@ -1,0 +1,19 @@
+{
+  "title": "A Festive Charity Song for the Thargoid Threat",
+  "slug": "thargoid-threat-charity-song",
+  "section": "codex",
+  "date": "2022-12-04",
+  "author": "Canonn Council",
+  "excerpt": "On 4 December 3308 the Canonn Council releases a festive charity song to raise awareness of the Thargoid threat.",
+  "banner": "media/banner.jpg",
+  "categories": [
+    {
+      "category": "Xenology",
+      "subs": ["Thargoids"]
+    },
+    {
+      "category": "News and Events",
+      "subs": ["Community"]
+    }
+  ]
+}
