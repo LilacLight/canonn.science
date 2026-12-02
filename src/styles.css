@@ -256,6 +256,18 @@ b, strong {
   margin:1rem
 }
 
+.img-alignleft {
+  float: right;
+  margin-left: 2em;
+  margin-bottom: 2em;
+}
+
+.img-alignright {
+  float: left;
+  margin-right: 2em;
+  margin-bottom: 2em;
+}
+
 /* -- Timeline Test -- */
 /* The actual timeline (the vertical ruler) */
 .timeline {
@@ -356,7 +368,7 @@ b, strong {
   z-index: 3;
 }
 
-.tl-seperator {
+.timeline-seperator {
   text-align: center;
   background-color: #141a22;
   margin-top: 30px;
