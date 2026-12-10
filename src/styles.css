@@ -425,6 +425,7 @@ b, strong {
   display: block;
   width: 100%;
   object-fit: cover;
+  max-height: 350px;
 }
 
 /* reset figure default margin */
