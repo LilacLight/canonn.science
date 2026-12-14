@@ -67,6 +67,10 @@ img {
   padding: 0 1.5rem;
 }
 
+hr {
+  clear: both;
+}
+
 /* Generic article-prose styling, used for raw content_html from the
    archive -- keeps embedded WP markup (images, blockquotes, tables,
    galleries) legible without depending on any original theme CSS. */
