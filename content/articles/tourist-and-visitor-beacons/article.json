@@ -10,7 +10,9 @@
   "categories": [
     {
       "category": "Civilisation",
-      "subs": []
+      "subs": [
+        "Tourist Beacons"
+      ], "pinned": true
     }
   ],
   "format": "html",

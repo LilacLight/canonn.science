@@ -10,7 +10,9 @@
   "categories": [
     {
       "category": "Civilisation",
-      "subs": []
+      "subs": [
+        "Unregistered Comms Beacons"
+      ], "pinned": true
     }
   ],
   "format": "html",

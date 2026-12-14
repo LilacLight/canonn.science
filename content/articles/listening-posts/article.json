@@ -10,7 +10,9 @@
   "categories": [
     {
       "category": "Civilisation",
-      "subs": []
+      "subs": [
+        "Listening Posts"
+      ], "pinned": true
     }
   ],
   "format": "html",
