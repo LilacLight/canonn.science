@@ -10,7 +10,9 @@
   "categories": [
     {
       "category": "Civilisation",
-      "subs": []
+      "subs": [
+        "Dockable Megaships"
+      ], "pinned": true
     }
   ],
   "format": "html",

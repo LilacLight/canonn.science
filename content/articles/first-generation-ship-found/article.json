@@ -9,10 +9,8 @@
   "banner": "https://i.ytimg.com/vi/W6StOmJ-A4U/hqdefault.jpg",
   "categories": [
     {
-      "category": "Civilisation",
-      "subs": [
-        "Generation Ships"
-      ]
+      "category": "News and Events",
+      "subs": []
     }
   ],
   "format": "html",

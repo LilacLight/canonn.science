@@ -10,7 +10,9 @@
   "categories": [
     {
       "category": "Civilisation",
-      "subs": []
+      "subs": [
+        "Megaships"
+      ], "pinned": true
     }
   ],
   "format": "html",
