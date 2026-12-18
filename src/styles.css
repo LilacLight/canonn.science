@@ -51,7 +51,7 @@ a:hover {
 img {
   border-radius: var(--radius);
   max-width: 100%;
-  height: auto;
+  /*height: auto;*/
   display: block;
   margin: auto;
 }
@@ -69,6 +69,10 @@ img {
 
 hr {
   clear: both;
+}
+
+audio {
+  width: 100%;
 }
 
 /* Generic article-prose styling, used for raw content_html from the
@@ -131,10 +135,6 @@ th {
   font-size: 0.85rem;
   margin-top: 0.4rem;
   text-align: center;
-}
-
-audio {
-  width: 100%;
 }
 
 .prose iframe, .prose video {
@@ -272,7 +272,7 @@ b, strong {
   margin-bottom: 2em;
 }
 
-/* -- Timeline Test -- */
+/* -- Timeline -- */
 /* The actual timeline (the vertical ruler) */
 .timeline {
   position: relative;
@@ -413,9 +413,9 @@ b, strong {
   left: 0%;
   }
 }
-/* -- Timeline Test -- */
+/* -- Timeline -- */
 
-/* -- Gallery Test -- */
+/* -- Gallery -- */
 .gallery {
   list-style: none;
   padding: 0;
@@ -430,7 +430,7 @@ b, strong {
   /*width: 100%;*/
   object-fit: cover;
   max-height: 350px;
-  max-width: auto;
+  max-width: 100%;
   margin: auto;
 }
 
@@ -438,4 +438,4 @@ b, strong {
 .gallery figure {
   height: var(--gallery-height);
 }
-/* -- Gallery Test -- */
+/* -- Gallery -- */
