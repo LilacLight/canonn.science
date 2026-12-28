@@ -1,7 +1,6 @@
 <p>An Unregistered Comms Beacon can be found in the <strong>Pand</strong> system, orbiting body <strong>B 5</strong>.</p>
 <p>The transmission times of this beacon are believed to be on the hour, every 4 hours, with transmissions reported at: 00:00 / 04:00 / 08:00 / 12:00 / 16:00 / 20:00.</p>
-<p>The transmitted message is the following:
-</p>
+<p>The transmitted message is the following:</p>
 <hr>
 <details>
   <summary>Unregistered Comms Beacon - Pand</summary>
@@ -14,10 +13,57 @@
   </article>
 </details>
 <hr>
-<p>Decodes by letter positions to:</p>
-<p>JACKPOT</p>
-<p>Unfortunately, the related Herald is missing, so we are unable to find and confirm the target location.</p>
+<p>The UCB message decodes by letter positions to:</p>
+<code>JACKPOT</code>
 <hr>
-<p>A “Pirate Trap” POI can be found in the nearby Col 285 Sector ZQ-C c13-12 system, orbiting the Main Star. The “Pirate Trap” contains wreckage and hostile ships, who will initiate an attack without comms.</p>
-<p>Given the proximity to the Pand system, this may well be the correct target for this Unregistered Comms Beacon. However, without the corresponding Herald to decode, this is impossible to confirm.</p>
+<p>This UCB message is the decryption key for an encoded Galnet article in the local Herald:</p>
+<hr>
+<details>
+  <summary>THE PAND HERALD</summary>
+  <article class="detailsarticle">
+    <p>
+      25 Oct 3302<br>
+      <br>
+      ***Compromised Carrier Signal***<br>
+      <br>
+      Charlie Foxtrot Oscar 2 8 5 Tango Juliet Charlie Golf<br>
+      Foxtrot Sierra Zulu Romeo - Charlie Charlie 1 3 - 1 2 -<br>
+      Charlie Mike Bravo Oscar Oscar Juliet Quebec Lima<br>
+      November Quebec Lima - Tango Golf Bravo Sierra -<br>
+      Echo November Sierra Bravo Golf Juliet Tango Mike<br>
+      November Echo Tango
+    </p>
+    <p><cite>Image: <a href="media/Herald_Snippet_Pand_2016-10-25.webp">THE PAND HERALD</a></cite></p>
+    <p><cite style="color:#ff9900">Note: This Herald is no longer available - Dec 3312.</cite></p>
+  </article>
+</details>
+<hr>
+<p>The message consists of a series of words that can be interpreted as the NATO phonetic alphabet, yielding the message:</p>
+<details>
+  <summary>Encoded Herald Message</summary>
+  <article class="detailsarticle">
+    <p>
+      <code>
+        CFO285TJCGFSZR-CC13-12-CMBOOJQLNQL-TGBS-ENSBGJTMNET
+      </code>
+    </p>
+  </article>
+</details>
+<hr>
+<p>Applying a Keyed Caesar cipher with the key of JACKPOT taken from the beacon yielded the message:</p>
+<details>
+  <summary>Decoded Herald Message</summary>
+  <article class="detailsarticle">
+    <p>
+      <code>
+        COL285SECTORZQ-CC13-12-CHALLENGING-STAR-PIRATESHIPS
+      </code>
+    </p>
+  </article>
+</details>
+<hr>
+<p>This leads to a permanent POI located within the nearby <strong>Col 285 Sector ZQ-C c13-12 </strong> system, labelled “Pirate Trap”, orbiting the Main Star.</p>
+<p>Upon entering the “Pirate Trap”, wreckage will be found along with hostile ships who will initiate an attack on sight.</p>
+<hr>
+<p>The Herald image was found on the Elite Dangerous Wiki <a href="https://elite-dangerous.fandom.com/wiki/Compromised_Carrier_Signal" rel="noopener noreferrer" target="_blank">Compromised Carrier Signal</a> article, big thanks to floozie for alerting us to the existence of the Herald image.</p>
 <hr>
